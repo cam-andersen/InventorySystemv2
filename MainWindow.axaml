@@ -1,0 +1,50 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="InventorySystemv2.MainWindow"
+        xmlns:local="clr-namespace:InventorySystemv2"
+        x:DataType="local:MainWindow"
+        Title="InventorySystemv2">
+        <!--This is for Rider to get the coding from MainWindowViewModel-->
+
+        <!--Creates a grid (a table) with auto to make sure that the row is big enough for
+    for the content-->
+        <Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="*,*">
+                <!--This is the heading saying "inventory systems" in the size 26-->
+                <TextBlock Grid.ColumnSpan="2"
+                           Text="Inventory System"
+                           FontSize="26" Margin="8"/>
+
+                <!--The queued orders are displayed on the left side-->
+                <StackPanel Grid.Row="1" Grid.Column="0" Margin="8">
+                        <TextBlock Text="Queued orders" FontSize="16"/>
+                        <!--Creates a binding to find the orderbook and show the orders queued here-->
+                        <DataGrid ItemsSource="{Binding OrderBook.QueuedOrders}"
+                                  AutoGenerateColumns="True"
+                                  Height="320"/>
+                </StackPanel>
+
+                <!--On the right side we have the processed order showed
+    The button make the order go from left side to right side-->
+                <StackPanel Grid.Row="1" Grid.Column="1" Margin="8">
+                        <TextBlock Text="Processed orders" FontSize="16"/>
+                        <DataGrid ItemsSource="{Binding OrderBook.ProcessedOrders}"
+                                  AutoGenerateColumns="True"
+                                  Height="320"/>
+                </StackPanel>
+
+                <!--This creates the button that says process next order-->
+                <StackPanel Grid.Row="2" Grid.ColumnSpan="2"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="8" Spacing="16">
+                        <Button Width="160" Click="ProcessNextOrder_OnClick">Process next order</Button>
+                        <TextBlock Text="Total revenue:" VerticalAlignment="Center"/>
+                        <!--This binding is also linked to the orderbook, but shows the revenue-->
+                        <TextBlock Text="{Binding OrderBook.TotalRevenue}"
+                                   FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
+                </Grid>
+</Window>
